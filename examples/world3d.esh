@@ -1,0 +1,70 @@
+# E# 3D — walk to the gold cube. WASD move, arrows turn, Escape quit.
+open 3d window titled "E# 3D World" with width 960 and height 600
+
+create number camX as 0
+create number camY as 1.6
+create number camZ as 12
+create number camYaw as 0
+create number speed as 0.15
+create number turnSpeed as 2.5
+
+create number gemX as 0
+create number gemZ as -12
+create truth won as false
+
+start game loop
+    if not won then
+        if key "w" is pressed then
+            set camX to camX plus call sin with camYaw times speed
+            set camZ to camZ minus call cos with camYaw times speed
+        end if
+        if key "s" is pressed then
+            set camX to camX minus call sin with camYaw times speed
+            set camZ to camZ plus call cos with camYaw times speed
+        end if
+        if key "a" is pressed then
+            set camX to camX minus call cos with camYaw times speed
+            set camZ to camZ minus call sin with camYaw times speed
+        end if
+        if key "d" is pressed then
+            set camX to camX plus call cos with camYaw times speed
+            set camZ to camZ plus call sin with camYaw times speed
+        end if
+        if key "left" is pressed then
+            add turnSpeed to camYaw
+        end if
+        if key "right" is pressed then
+            subtract turnSpeed from camYaw
+        end if
+
+        set distX to gemX minus camX
+        set distZ to gemZ minus camZ
+        if distX is less than 1.5 and distX is greater than -1.5 then
+            if distZ is less than 1.5 and distZ is greater than -1.5 then
+                set won to true
+            end if
+        end if
+    end if
+
+    set 3d camera at camX, camY, camZ with yaw camYaw
+    draw floor with size 50 colored "gray"
+
+    draw cube at -8, 1, 0 with size 2 colored "navy"
+    draw cube at 8, 1, 0 with size 2 colored "navy"
+    draw cube at 0, 1, -8 with size 2 colored "navy"
+    draw cube at 0, 1, 8 with size 2 colored "navy"
+    draw cube at -5, 1, -5 with size 1.5 colored "teal"
+    draw cube at 5, 1, 5 with size 1.5 colored "teal"
+
+    if won then
+        draw cube at gemX, 0.8, gemZ with size 1.5 colored "lime"
+    else
+        draw cube at gemX, 0.8, gemZ with size 1.2 colored "gold"
+    end if
+
+    if key "escape" is pressed then
+        stop game loop
+    end if
+end game loop
+
+close window

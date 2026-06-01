@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "e-sharp"
+version = "1.0.0"
+description = "An interpreted programming language with plain-English syntax and built-in pygame graphics."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+keywords = ["interpreter", "programming-language", "education", "pygame", "english"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Interpreters",
+]
+dependencies = [
+    "pygame>=2.5.0",
+    "PyOpenGL>=3.1.0",
+    "PyOpenGL-accelerate>=3.1.0",
+]
+
+[project.scripts]
+esh = "esharp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["esharp*"]

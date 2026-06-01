@@ -1,0 +1,125 @@
+# E# Pong — W/S = left paddle, Up/Down arrows = right paddle
+open window titled "E# Pong" with width 800 and height 600
+set background color to "black"
+
+create number leftY as 255
+create number rightY as 255
+create number leftX as 30
+create number rightX as 756
+create number paddleH as 90
+create number paddleW as 14
+create number maxY as 510
+create number paddleSpeed as 8
+
+create number ballX as 400
+create number ballY as 300
+create number ballVX as 5
+create number ballVY as 4
+create number ballR as 10
+
+create number leftScore as 0
+create number rightScore as 0
+
+start game loop
+    # Left paddle (W / S)
+    if key "w" is pressed then
+        subtract paddleSpeed from leftY
+    end if
+    if key "s" is pressed then
+        add paddleSpeed to leftY
+    end if
+
+    # Right paddle (Up / Down arrows)
+    if key "up" is pressed then
+        subtract paddleSpeed from rightY
+    end if
+    if key "down" is pressed then
+        add paddleSpeed to rightY
+    end if
+
+    # Keep paddles on screen
+    if leftY is less than 0 then
+        set leftY to 0
+    end if
+    if leftY is greater than maxY then
+        set leftY to maxY
+    end if
+    if rightY is less than 0 then
+        set rightY to 0
+    end if
+    if rightY is greater than maxY then
+        set rightY to maxY
+    end if
+
+    # Move ball
+    set ballX to ballX plus ballVX
+    set ballY to ballY plus ballVY
+
+    # Bounce off top and bottom walls
+    if ballY is less than ballR then
+        set ballY to ballR
+        set ballVY to ballVY times -1
+    end if
+    if ballY is greater than 590 minus ballR then
+        set ballY to 590 minus ballR
+        set ballVY to ballVY times -1
+    end if
+
+    # Bounce off left paddle
+    if ballVX is less than 0 then
+        if ballX is less than leftX plus paddleW plus ballR then
+            if ballY is greater than leftY then
+                if ballY is less than leftY plus paddleH then
+                    set ballVX to ballVX times -1
+                    set ballX to leftX plus paddleW plus ballR
+                end if
+            end if
+        end if
+    end if
+
+    # Bounce off right paddle
+    if ballVX is greater than 0 then
+        if ballX is greater than rightX minus ballR then
+            if ballY is greater than rightY then
+                if ballY is less than rightY plus paddleH then
+                    set ballVX to ballVX times -1
+                    set ballX to rightX minus ballR
+                end if
+            end if
+        end if
+    end if
+
+    # Score for right player (ball passed left edge)
+    if ballX is less than 0 then
+        add 1 to rightScore
+        set ballX to 400
+        set ballY to 300
+        set ballVX to 5
+        set ballVY to 4
+    end if
+
+    # Score for left player (ball passed right edge)
+    if ballX is greater than 800 then
+        add 1 to leftScore
+        set ballX to 400
+        set ballY to 300
+        set ballVX to -5
+        set ballVY to 4
+    end if
+
+    # Draw paddles, ball, and score
+    draw rectangle at leftX, leftY with width paddleW and height paddleH colored "white"
+    draw rectangle at rightX, rightY with width paddleW and height paddleH colored "white"
+    draw circle at ballX, ballY with radius ballR colored "yellow"
+    draw text leftScore at 360, 20 colored "white" with size 40
+    draw text rightScore at 420, 20 colored "white" with size 40
+    draw text "W/S vs Up/Down — Escape to quit" at 200, 560 colored "gray" with size 18
+
+    if key "escape" is pressed then
+        stop game loop
+    end if
+
+    refresh screen
+end game loop
+
+close window

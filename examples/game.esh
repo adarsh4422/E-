@@ -1,0 +1,34 @@
+# Simple interactive demo with game loop
+open window titled "E# Game" with width 800 and height 600
+set background color to "navy"
+
+create number playerX as 400
+create number playerY as 300
+create number speed as 8
+
+on key "left" do
+    subtract speed from playerX
+end on
+
+on key "right" do
+    add speed to playerX
+end on
+
+on key "up" do
+    subtract speed from playerY
+end on
+
+on key "down" do
+    add speed to playerY
+end on
+
+start game loop
+    draw circle at playerX, playerY with radius 25 colored "lime"
+    draw text "Arrows move — Escape to quit" at 20, 20 colored "white" with size 22
+    if key "escape" is pressed then
+        stop game loop
+    end if
+    refresh screen
+end game loop
+
+close window

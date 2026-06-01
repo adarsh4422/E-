@@ -1,0 +1,7 @@
+# Input test — run: python esh.py examples/test_input.esh
+display "What is your name?"
+ask "Name: " and store in name
+display "Hello, ", name
+end line
+ask "Favorite number? " and store in numText
+display "You typed: ", numText

@@ -1,0 +1,119 @@
+# E# feature test (no graphics) — run: python esh.py examples/test_all.esh
+display "=== E# LANGUAGE TEST ==="
+end line
+
+# --- Types and variables ---
+create number n as 10
+create text msg as "hello"
+create truth ok as true
+create list items as ["a", "b"]
+create nothing empty as nothing
+
+display "--- Variables and math ---"
+set n to 20
+add 5 to n
+subtract 3 from n
+multiply n by 2
+display n
+
+display "--- Expressions ---"
+create number result as 3 plus 4 times 2
+display result
+display 10 divided by 2
+display 2 to the power of 8
+display 17 modulo 5
+
+display "--- Text ---"
+display "hi" joined with " there"
+display uppercase of msg
+display lowercase of "HELLO"
+display "hello" contains "ell"
+display item 1 of items
+display length of items
+display items is empty
+
+display "--- Logic ---"
+if n is greater than 10 then
+    display "if works"
+else
+    display "if failed"
+end if
+
+if false then
+    display "bad"
+else if true then
+    display "else if works"
+else
+    display "bad"
+end if
+
+display true and true
+display false or true
+display not false
+
+display "--- Loops ---"
+create number i as 0
+repeat 3 times
+    add 1 to i
+end repeat
+display "repeat count:"
+display i
+
+create number w as 0
+repeat while w is less than 3
+    add 1 to w
+end repeat
+display "while count:"
+display w
+
+create number u as 0
+repeat until u equals 2
+    add 1 to u
+end repeat
+display "until count:"
+display u
+
+create number total as 0
+for each item in items
+    add 1 to total
+end for
+display "for each count:"
+display total
+
+display "--- Lists ---"
+add "c" to items
+display length of items
+set tail to item 0 of items
+remove tail from items
+display length of items
+
+display "--- Functions ---"
+define function double taking x
+    give back x times 2
+end function
+
+create number doubled as call double with 7
+display "double 7:"
+display doubled
+
+define function greet taking name
+    display "Hi, ", name
+end function
+
+call greet with "Tester"
+
+display "--- Display chaining ---"
+display "EG", "EG2"
+display "no", " ", "space between"
+endline
+display "line after endline"
+
+display "--- Errors ---"
+try
+    divide 10 by 0
+catch error as err
+    display "caught error (good)"
+end try
+
+display "=== ALL TESTS FINISHED ==="
+display "To test input, run: python esh.py examples/test_input.esh"

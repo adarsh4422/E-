@@ -1,0 +1,6 @@
+create text E# as "GG "
+create text C# as "BG"
+
+display E#, C#
+endline
+display "Done!"

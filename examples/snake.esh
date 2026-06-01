@@ -1,0 +1,154 @@
+# E# Snake — arrow keys to steer
+open window titled "E# Snake" with width 600 and height 600
+set background color to "black"
+
+create number cellSize as 20
+create number dirX as 20
+create number dirY as 0
+create number score as 0
+create number tick as 0
+create number moveDelay as 10
+create truth gameOver as false
+
+create list snakeX as [280, 300, 320]
+create list snakeY as [300, 300, 300]
+
+create number foodX as 200
+create number foodY as 200
+create number i as 0
+create number lastIndex as 0
+create number headX as 0
+create number headY as 0
+create number newX as 0
+create number newY as 0
+create number tailX as 0
+create number tailY as 0
+create number cellCol as 0
+create number cellRow as 0
+create truth ate as false
+
+on key "r" do
+    if gameOver then
+        set snakeX to [280, 300, 320]
+        set snakeY to [300, 300, 300]
+        set dirX to 20
+        set dirY to 0
+        set score to 0
+        set tick to 0
+        set gameOver to false
+        set foodX to 200
+        set foodY to 200
+    end if
+end on
+
+start game loop
+    # Direction (cannot reverse into yourself)
+    if not gameOver then
+        if key "up" is pressed then
+            if dirY equals 0 then
+                set dirX to 0
+                set dirY to -20
+            end if
+        end if
+        if key "down" is pressed then
+            if dirY equals 0 then
+                set dirX to 0
+                set dirY to 20
+            end if
+        end if
+        if key "left" is pressed then
+            if dirX equals 0 then
+                set dirX to -20
+                set dirY to 0
+            end if
+        end if
+        if key "right" is pressed then
+            if dirX equals 0 then
+                set dirX to 20
+                set dirY to 0
+            end if
+        end if
+    end if
+
+    add 1 to tick
+    if tick is greater than moveDelay then
+        set tick to 0
+
+        if not gameOver then
+            set lastIndex to length of snakeX minus 1
+            set headX to item lastIndex of snakeX
+            set headY to item lastIndex of snakeY
+            set newX to headX plus dirX
+            set newY to headY plus dirY
+
+            add newX to snakeX
+            add newY to snakeY
+
+            set ate to false
+            if newX equals foodX and newY equals foodY then
+                set ate to true
+                add 1 to score
+                set cellCol to tick times 37 plus score times 61
+                set cellCol to cellCol modulo 28
+                set foodX to cellCol times 20 plus 20
+                set cellRow to tick times 53 plus score times 47
+                set cellRow to cellRow modulo 28
+                set foodY to cellRow times 20 plus 20
+            end if
+
+            if not ate then
+                set tailX to item 0 of snakeX
+                set tailY to item 0 of snakeY
+                remove tailX from snakeX
+                remove tailY from snakeY
+            end if
+
+            if newX is less than 0 then
+                set gameOver to true
+            end if
+            if newX is greater than 580 then
+                set gameOver to true
+            end if
+            if newY is less than 0 then
+                set gameOver to true
+            end if
+            if newY is greater than 580 then
+                set gameOver to true
+            end if
+
+            set lastIndex to length of snakeX minus 1
+            set i to 0
+            repeat lastIndex times
+                if item i of snakeX equals newX and item i of snakeY equals newY then
+                    set gameOver to true
+                end if
+                add 1 to i
+            end repeat
+        end if
+    end if
+
+    set i to 0
+    repeat length of snakeX times
+        draw rectangle at item i of snakeX, item i of snakeY with width cellSize and height cellSize colored "lime"
+        add 1 to i
+    end repeat
+
+    draw rectangle at foodX, foodY with width cellSize and height cellSize colored "red"
+    draw text score at 20, 20 colored "white" with size 32
+
+    if gameOver then
+        draw text "Game Over" at 220, 240 colored "yellow" with size 36
+        draw rectangle at 175, 300 with width 250 and height 56 colored "white"
+        draw text "Restart (R)" at 205, 318 colored "black" with size 28
+    else
+        draw text "Arrows move — R restart — Escape quit" at 120, 560 colored "gray" with size 18
+    end if
+
+    if key "escape" is pressed then
+        stop game loop
+    end if
+
+    refresh screen
+end game loop
+
+close window

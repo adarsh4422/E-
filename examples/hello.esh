@@ -1,0 +1,37 @@
+# Hello World in E#
+create text message as "Hello, World!"
+display message
+
+create number x as 10
+create number y as 20
+
+if x is less than y then
+    display "X is smaller than Y"
+else
+    display "X is not smaller"
+end if
+
+repeat 3 times
+    display x
+    add 1 to x
+end repeat
+
+define function greet taking name
+    display "Hello, " joined with name
+end function
+
+call greet with "Alice"
+
+create list fruits as ["apple", "banana"]
+add "cherry" to fruits
+display length of fruits
+display item 0 of fruits
+
+create number result as 3 plus 4 times 2
+display result
+
+try
+    divide 10 by 0
+catch error as e
+    display "Caught: " joined with e
+end try

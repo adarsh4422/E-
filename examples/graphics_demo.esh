@@ -1,0 +1,26 @@
+# Graphics demo — press Escape to quit (keys no longer close the window)
+open window titled "E# Graphics Demo" with width 800 and height 600
+set background color to "black"
+
+create number cx as 400
+create number cy as 300
+
+draw circle at cx, cy with radius 50 colored "red"
+draw rectangle at 100, 100 with width 200 and height 100 colored "blue"
+draw line from 0, 0 to 800, 600 colored "white"
+draw text "Welcome to E#" at 250, 50 colored "yellow" with size 36
+draw text "Press Escape to quit" at 260, 550 colored "gray" with size 20
+
+start game loop
+    draw circle at cx, cy with radius 50 colored "red"
+    draw rectangle at 100, 100 with width 200 and height 100 colored "blue"
+    draw line from 0, 0 to 800, 600 colored "white"
+    draw text "Welcome to E#" at 250, 50 colored "yellow" with size 36
+    draw text "Press Escape to quit" at 260, 550 colored "gray" with size 20
+    refresh screen
+    if key "escape" is pressed then
+        stop game loop
+    end if
+end game loop
+
+close window
